@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resultado da Promoção</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fef3c7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      margin: 0;
+      padding: 1rem;
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    .prize {
+      font-size: 1.5rem;
+      margin-top: 1rem;
+      color: #10b981;
+    }
+    .no-prize {
+      font-size: 1.5rem;
+      margin-top: 1rem;
+      color: #ef4444;
+    }
+    .share-msg {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: #374151;
+    }
+    .instagram-button {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 1rem 2rem;
+      background-color: #e1306c;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    .instagram-button:hover {
+      background-color: #c1275b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="resultado">
+    <h1>🔍 Verificando...</h1>
+    <p>Por favor, aguarde um momento.</p>
+  </div>
+
+  <script>
+    const chanceDeGanhar = 0.2; // Altere aqui para modificar % de ganhadores (ex: 0.1 = 10%)
+
+    function mostrarResultado() {
+      const chance = Math.random();
+      const container = document.getElementById('resultado');
+
+      if (chance < chanceDeGanhar) {
+        container.innerHTML = `
+          <h1>🎊 Parabéns!</h1>
+          <p class="prize">Você ganhou uma camiseta exclusiva!</p>
+          <p class="share-msg">Compartilhe esse momento!<br/>Marque <strong>@emov.fabrica</strong> e use a hashtag <strong>#useemov</strong> 🏁</p>
+          <a href="https://www.instagram.com/emov.fabrica" target="_blank" rel="noopener noreferrer" class="instagram-button">Ir para o Instagram</a>
+        `;
+      } else {
+        container.innerHTML = `
+          <h1>😢 Não foi dessa vez...</h1>
+          <p class="no-prize">Mas continue nos acompanhando para novas chances!</p>
+        `;
+      }
+    }
+
+    setTimeout(mostrarResultado, 1500);
+  </script>
+</body>
+</html>
